@@ -14,16 +14,17 @@ jobs:
           sudo xcode-select -s /Applications/Xcode_26.4.1.app/Contents/Developer
 
       - name: actions-setup-cmake
-        uses: jwlawson/actions-setup-cmake@v1.13.1
+        uses: jwlawson/actions-setup-cmake@d06b37b47cfd043ec794ffa3e40e0b6b5858a7ec # v1.14.2
         with:
           cmake-version: 4.4.3
 
       - name: Checkout
-        uses: actions/checkout@v3
+        uses: actions/checkout@a37ce9120846195fa4ece8f58b268e6043cb2f26 # v3.7.0
         with:
           path: opencv-spm
+          persist-credentials: false
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
           python-version: '3.10' 
 
@@ -33,11 +34,12 @@ jobs:
         run: echo "VERSION=$(cat .version)" >> $GITHUB_OUTPUT
 
       - name: Checkout OpenCV
-        uses: actions/checkout@v3
+        uses: actions/checkout@a37ce9120846195fa4ece8f58b268e6043cb2f26 # v3.7.0
         with:
           repository: opencv/opencv
           ref: refs/tags/${{ steps.get_version.outputs.VERSION }}
           path: 'opencv'
+          persist-credentials: false
       
       - name: Build xcframework
         working-directory: opencv
@@ -62,7 +64,7 @@ jobs:
         run: zip -ry opencv2.xcframework.zip build/opencv2.xcframework
 
       - name: Upload artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: opencv2.xcframework.zip
           path: opencv/opencv2.xcframework.zip
