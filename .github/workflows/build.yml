@@ -52,7 +52,10 @@ jobs:
             --iphoneos_archs arm64 \
             --iphonesimulator_archs x86_64,arm64 \
             --build_only_specified_archs \
-            --disable-bitcode
+            --disable-bitcode \
+            --without dnn \
+            --disable protobuf \
+            --disable flatbuffers
 
       - name: Zip artifact
         working-directory: opencv
