@@ -54,8 +54,8 @@ jobs:
             --build_only_specified_archs \
             --disable-bitcode \
             --without dnn \
-            --disable protobuf \
-            --disable flatbuffers
+            --disable PROTOBUF \
+            --disable FLATBUFFERS
 
       - name: Zip artifact
         working-directory: opencv
