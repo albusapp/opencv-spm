@@ -34,9 +34,9 @@ def main():
 
 def generate_manifest(build_dir, opencv_dir):
     """Returns the vcpkg.json of the builds of the xcframework, after checking that they all embed the same libraries."""
-    summaries = sorted(build_dir.glob("**/modules/core/version_string.inc"))
+    summaries = sorted(build_dir.glob("**/modules/*/version_string.inc"))
     if not summaries:
-        raise GenerationError(f"no modules/core/version_string.inc under {build_dir}")
+        raise GenerationError(f"no modules/*/version_string.inc under {build_dir}")
     builds = {}
     for path in summaries:
         lines = parse_version_string(path)

@@ -56,6 +56,7 @@ jobs:
             --build_only_specified_archs \
             --disable-bitcode \
             --without dnn \
+            --without gapi \
             --disable PROTOBUF \
             --disable FLATBUFFERS
 
