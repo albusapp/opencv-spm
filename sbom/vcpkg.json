@@ -1,0 +1,20 @@
+{
+  "$comment": "Describes the content of opencv2.xcframework from opencv-spm, so that dependency scanners can match its CVEs. vcpkg isn't used to build anything.",
+  "name": "albusair-opencv-spm",
+  "version": "4.12.0",
+  "builtin-baseline": "9eec002df1cd109f8f104cd966a763daf9751489",
+  "dependencies": [
+    { "name": "opencv4", "version>=": "4.12.0" },
+    { "name": "libjpeg-turbo", "version>=": "3.1.0" },
+    { "name": "libpng", "version>=": "1.6.43" },
+    { "name": "zlib", "version>=": "1.3.1" },
+    { "name": "libwebp", "version>=": "1.4.0" }
+  ],
+  "overrides": [
+    { "name": "opencv4", "version": "4.12.0" },
+    { "name": "libjpeg-turbo", "version": "3.1.0" },
+    { "name": "libpng", "version": "1.6.43" },
+    { "name": "zlib", "version": "1.3.1" },
+    { "name": "libwebp", "version": "1.4.0" }
+  ]
+}
