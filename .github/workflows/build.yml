@@ -58,7 +58,8 @@ jobs:
             --without dnn \
             --without gapi \
             --disable PROTOBUF \
-            --disable FLATBUFFERS
+            --disable FLATBUFFERS \
+            --disable KLEIDICV
 
       - name: Generate vcpkg.json
         run: |
