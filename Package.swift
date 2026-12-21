@@ -3,8 +3,8 @@
 
 import PackageDescription
 
-let version = "4.12.0+10"
-let checksum = "5c218998ac829ca5011b707a1f86485bb77ed6f3d3f776ee4a96328cd7e20de7"
+let version = "4.14.0"
+let checksum = "d5f7240033a6c13008e9858f3906c67061baa097d42dee0e3ae44ae2dacf4218"
 
 let package = Package(
     name: "OpenCV",
