@@ -28,7 +28,8 @@ let package = Package(
                 .linkedFramework("CoreMedia"),
                 .linkedFramework("CoreVideo"),
                 .linkedFramework("Accelerate"),
-                .linkedLibrary("c++")
+                .linkedLibrary("c++"),
+                .linkedLibrary("z")
             ]
         )
     ]

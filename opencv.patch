@@ -1,16 +1,17 @@
 diff --git a/platforms/ios/build_framework.py b/platforms/ios/build_framework.py
-index 1904a67ae7..59f26ef7ae 100755
+index bca699b..bc808da 100755
 --- a/platforms/ios/build_framework.py
 +++ b/platforms/ios/build_framework.py
-@@ -204,6 +204,7 @@ class Builder:
+@@ -218,6 +218,8 @@ class Builder:
              "-DOPENCV_INCLUDE_INSTALL_PATH=include",
              "-DOPENCV_3P_LIB_INSTALL_PATH=lib/3rdparty",
              "-DFRAMEWORK_NAME=%s" % self.framework_name,
 +            "-DPYTHON_DEFAULT_EXECUTABLE=%s" % sys.executable,
++            "-DBUILD_ZLIB=OFF",
          ]
          if self.dynamic:
              args += [
-@@ -258,7 +259,7 @@ class Builder:
+@@ -294,7 +296,7 @@ class Builder:
          cmakecmd = self.getCMakeArgs(arch, target) + \
              (["-DCMAKE_TOOLCHAIN_FILE=%s" % toolchain] if toolchain is not None else [])
          if target.lower().startswith("iphoneos") or target.lower().startswith("xros"):
